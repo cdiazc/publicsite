@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>g33 water level sender - carlosdiazcanovas.net</title>
+<link rel="stylesheet" href="main.css">
+<link rel="stylesheet" href="g33/project.css">
+</head>
+<body>
+<!--
+     No frameworks, no scripts, no build step. Open it in any browser.
+-->
+<div class="content">
+
+<div class="center header">
+G33 sender
+</div>
+
+<hr>
+
+<div class="center links">
+<a href="index.html">Home</a>&nbsp;
+<a href="projects.html">Projects</a>&nbsp;
+<a href="career.html">Career</a>&nbsp;
+<a href="about.html">About me</a>&nbsp;
+<a href="links.html">Links</a>
+</div>
+
+<hr>
+
+<div class="description">
+
+<p class="header-alt">Water level sender adapter for a VW T4 California Exclusive</p>
+<p>The fresh water gauge of the VW T4 California Exclusive reads a sender inside the tank, called G33. Water gets into it, the board inside corrodes and the panel starts to lie. New ones are expensive.</p>
+<p>This is a small board that lets a generic sender with 3 floats take its place. Three resistors, four terminal blocks, no electronics to program. The Westfalia panel should see the same resistances as with the original.</p>
+<p>Status: work in progress. The board is designed, the connector is still being sorted out.</p>
+
+<p class="header-alt">How it works</p>
+<p>Each float closes a reed switch when the water lifts it. Each switch adds a resistor in parallel between two wires, W (white) and M (brown, ground). The more water, the lower the resistance.</p>
+<pre class="wide">
+W (white) o--+---------+---------+---------+
+             |         |         |         |
+             |        [A]       [B]       [C]   reed switches
+             |         |         |         |
+            [R1]      [R2]      [R3]       |
+            6K2       2K2       1K2        |
+             |         |         |         |
+M (brown) o--+---------+---------+---------+
+
+           always     1/3       2/3       full
+</pre>
+<div class="wide">
+<table>
+<tr><th>Water</th><th>Switches closed</th><th>Resistance W to M</th></tr>
+<tr><td>Empty</td><td>none</td><td>6.2 kohm</td></tr>
+<tr><td>1/3</td><td>A</td><td>1.62 kohm</td></tr>
+<tr><td>2/3</td><td>A + B</td><td>0.69 kohm</td></tr>
+<tr><td>Full</td><td>A + B + C</td><td>0 ohm</td></tr>
+</table>
+</div>
+<p>Full is a short circuit between W and M. That is on purpose, the original does the same.</p>
+</div>
+
+<hr>
+
+<div class="description">
+<p class="header-alt">The board</p>
+<p><a href="g33/board.svg"><img src="g33/board.svg" alt="Top view of the adapter board, 56 by 41 mm" width="560" height="410"></a></p>
+<p>Top view, taken from the KiCad file. Orange is the top copper, blue is the bottom copper (W). The wires come in from the bottom edge.</p>
+<p>56 x 41 mm, 2 layers, 1.6 mm thick, 1 mm tracks. Made with KiCad 7. The three round holes are for snap-in supports, the slots at the bottom are for cable ties.</p>
+<div class="wide">
+<table>
+<tr><th>Terminal</th><th>Left pin</th><th>Right pin</th><th>Connects to</th></tr>
+<tr><td>J1</td><td>W</td><td>R2</td><td>switch A, lowest float</td></tr>
+<tr><td>J2</td><td>W</td><td>R3</td><td>switch B, middle float</td></tr>
+<tr><td>J3</td><td>W</td><td>M</td><td>switch C, top float</td></tr>
+<tr><td>J4</td><td>W</td><td>M</td><td>the van, white and brown</td></tr>
+</table>
+</div>
+</div>
+
+<hr>
+
+<div class="description">
+<p class="header-alt">Source files</p>
+<p><a href="https://github.com/cdiazc/g33-float-sender">The whole project on GitHub</a></p>
+<p><a href="https://github.com/cdiazc/g33-float-sender/blob/main/hardware/g33_3boyas.kicad_pcb">Board</a> and <a href="https://github.com/cdiazc/g33-float-sender/blob/main/hardware/g33_3boyas.kicad_sch">schematic</a>, KiCad 7. Also the <a href="g33/schematic.svg">schematic as a picture</a>.</p>
+<p><a href="https://github.com/cdiazc/g33-float-sender/blob/main/hardware/g33_3boyas_gerber.zip">Gerber and drill files</a>, to order the board anywhere.</p>
+</div>
+
+<hr>
+
+<div class="description">
+<p class="header-alt">Parts</p>
+<div class="wide">
+<table>
+<tr><td>4</td><td>Terminal block, 2 way, 5.08 mm, Phoenix Contact MKDS 1,5/2-5,08 (1715721)</td></tr>
+<tr><td>1</td><td>R1, 6K2, metal film, 1 %, 1/4 W</td></tr>
+<tr><td>1</td><td>R2, 2K2, same type</td></tr>
+<tr><td>1</td><td>R3, 1K2, same type</td></tr>
+<tr><td>3</td><td>Snap-in support for a 3.18 mm hole, RS 304-130</td></tr>
+<tr><td>4</td><td>Cable tie, 2.5 mm wide</td></tr>
+<tr><td>1</td><td>Sender with 3 floats, one separate reed switch per float</td></tr>
+</table>
+</div>
+</div>
+
+<hr>
+
+<div class="description">
+<p class="header-alt">Putting it together</p>
+<ol>
+<li>Solder the resistors flat on the board, then the terminal blocks.</li>
+<li>Put ferrules on the wires. Hold the terminal block while you tighten the screws.</li>
+<li>Tie each pair of wires down through its two slots.</li>
+<li>Before connecting it to the van, measure between W and M with a multimeter and lift the floats one by one. Compare with the table above.</li>
+<li>Varnish both sides, keeping the terminals clean, or use a sealed box. Moisture is what kills the original.</li>
+</ol>
+<p>If it reads 6.2 kohm with the floats up and 0 ohm with them down, the switches work the other way round. On many senders you can flip the float.</p>
+</div>
+
+<hr>
+
+<div class="description">
+<p class="header-alt">The connector</p>
+<p>I don't want to cut the cable of the original sender. It ends in a white 2 way housing with the two blades turned 90 degrees from each other. The sender has the male side.</p>
+<p><img src="g33/connector-side.jpg" alt="White two way connector of the original sender, seen from the side" width="900" height="421"></p>
+<p><img src="g33/connector-front.jpg" alt="Same connector from the front, with the two blades at 90 degrees" width="900" height="506"></p>
+<p>The blades are probably 6.3 mm wide, still to be measured. If you know the exact part, write me!</p>
+</div>
+
+<hr>
+
+<div class="description">
+<p class="header-alt">Links</p>
+<p><a href="https://www.t4-wiki.de/wiki/Geber_G33_(Wasserstand_Frischwasser)">G33 in the T4-Wiki</a> (German)</p>
+<p>This is a hobby project, build it at your own risk.</p>
+<p>Copyright 2026 Carlos Díaz Cánovas. Licensed under the <a href="https://github.com/cdiazc/g33-float-sender/blob/main/LICENSE">CERN-OHL-S v2</a>, an open hardware licence.</p>
+</div>
+
+<hr>
+
+<div class="center email">
+<a href="mailto:carlosdiazcanovas@gmail.com">carlosdiazcanovas@gmail.com</a>
+</div>
+
+</div>
+</body>
+</html>
