@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>thinkpad-tui - carlosdiazcanovas.net</title>
+<link rel="stylesheet" href="main.css">
+<link rel="stylesheet" href="thinkpad-tui/project.css">
+</head>
+<body>
+<!--
+     No frameworks, no scripts, no build step. Open it in any browser.
+     The program is the same: one Python file.
+-->
+<div class="content">
+
+<div class="center header">
+thinkpad-tui
+</div>
+
+<hr>
+
+<div class="center links">
+<a href="index.html">Home</a>&nbsp;
+<a href="projects.html">Projects</a>&nbsp;
+<a href="career.html">Career</a>&nbsp;
+<a href="about.html">About me</a>&nbsp;
+<a href="links.html">Links</a>
+</div>
+
+<hr>
+
+<div class="description">
+
+<p class="header-alt">A control panel in the terminal for a ThinkPad L490</p>
+<p>My laptop runs Arch Linux with labwc, a small window manager that comes without a settings panel. Brightness, Wi-Fi, Bluetooth, wallpaper... each thing has its own command.</p>
+<p>This puts them together in one window, moved with the keyboard. It is a single Python file and it uses the tools the system already has.</p>
+<p>Status: work in progress. I keep adding things to it.</p>
+<p><a href="thinkpad-tui/system.png"><img src="thinkpad-tui/system.png" alt="System tab, with bars for brightness, volume, battery and processor" width="864" height="475"></a></p>
+<p>The pictures on this page use sample values.</p>
+</div>
+
+<hr>
+
+<div class="description">
+<p class="header-alt">What it does</p>
+<div class="wide">
+<table>
+<tr><th>Tab</th><th>What it is for</th></tr>
+<tr><td>System</td><td>brightness, volume, CPU profile, fan, battery, and the three programs using the most processor</td></tr>
+<tr><td>Bluetooth</td><td>connect devices, find new ones, see their battery</td></tr>
+<tr><td>Wi-Fi</td><td>connect to networks, share one as a QR code</td></tr>
+<tr><td>Desktop</td><td>choose the wallpaper, one per monitor or a different one each day</td></tr>
+<tr><td>Session</td><td>log out, power off, reboot, suspend</td></tr>
+<tr><td>Storage</td><td>see the disks and their free space, open their files, eject them</td></tr>
+</table>
+</div>
+<p>The line under the tabs is always there. It says which programs are using the microphone or the camera, and which Bluetooth devices are running out of battery.</p>
+</div>
+
+<hr>
+
+<div class="description">
+<p class="header-alt">Pictures made of text</p>
+<p><a href="thinkpad-tui/desktop.png"><img src="thinkpad-tui/desktop.png" alt="Desktop tab, with a list of pictures and a preview drawn with colored blocks" width="864" height="475"></a></p>
+<p>The wallpaper has a preview, also inside the terminal. Each character is half a block, with one color for the top half and another for the bottom half, so every letter gives two pixels.</p>
+</div>
+
+<hr>
+
+<div class="description">
+<p class="header-alt">Running it</p>
+<p>On Arch Linux, install what it needs:</p>
+<div class="wide">
+<pre>
+sudo pacman -S --needed python brightnessctl wireplumber \
+    bluez bluez-utils networkmanager
+</pre>
+</div>
+<p>Then get the program and start it:</p>
+<div class="wide">
+<pre>
+git clone https://github.com/cdiazc/thinkpad-tui
+cd thinkpad-tui
+./thinkpad-tui.py
+</pre>
+</div>
+<p>Keys 1 to 6 change tab, the arrows move and adjust, Enter chooses and q quits. The rest are written at the bottom of the screen.</p>
+<p>It is made for the L490. The wallpaper only works with labwc, and the fan control has to be enabled first. The <a href="https://github.com/cdiazc/thinkpad-tui#readme">README</a> explains how, and lists the optional packages.</p>
+</div>
+
+<hr>
+
+<div class="description">
+<p class="header-alt">Source files</p>
+<p><a href="https://github.com/cdiazc/thinkpad-tui">The whole project on GitHub</a></p>
+<p><a href="https://github.com/cdiazc/thinkpad-tui/blob/main/thinkpad-tui.py">The program</a>, one file.</p>
+<p>This is a hobby project, use it at your own risk.</p>
+</div>
+
+<hr>
+
+<div class="center email">
+<a href="mailto:carlosdiazcanovas@gmail.com">carlosdiazcanovas@gmail.com</a>
+</div>
+
+</div>
+</body>
+</html>
