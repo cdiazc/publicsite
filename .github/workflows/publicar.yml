@@ -10,7 +10,7 @@ on:
       - "www/**"
       - ".github/workflows/publicar.yml"
       - ".github/scripts/publicar.py"
-      - ".github/known_hosts"
+      - ".github/clave_servidor"
   workflow_dispatch:
 
 permissions:
@@ -33,7 +33,7 @@ jobs:
       - name: Comparar con el servidor y subir los cambios
         run: /usr/bin/python3 -W ignore .github/scripts/publicar.py
         env:
-          MODO: simular # "simular" no escribe nada en el servidor; "publicar" sube los cambios
+          MODO: publicar # "simular" no escribe nada en el servidor; "publicar" sube los cambios
           CARPETA_REMOTA: www
           SFTP_SERVIDOR: ${{ secrets.SFTP_SERVIDOR }}
           SFTP_USUARIO: ${{ secrets.SFTP_USUARIO }}

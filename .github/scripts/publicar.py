@@ -5,6 +5,7 @@ también, así que de los archivos que solo están en el servidor se muestra
 cuántos hay, pero no sus nombres.
 """
 
+import base64
 import os
 import posixpath
 import stat
@@ -15,7 +16,7 @@ from pathlib import Path
 import paramiko
 
 LOCAL = Path("www")
-KNOWN_HOSTS = Path(".github/known_hosts")
+CLAVE = Path(".github/clave_servidor")
 
 
 def salir(mensaje):
@@ -80,17 +81,21 @@ def main():
         salir("No hay archivos en www/")
 
     cliente = paramiko.SSHClient()
-    if KNOWN_HOSTS.exists():
-        cliente.load_host_keys(str(KNOWN_HOSTS))
+    servidor = os.environ["SFTP_SERVIDOR"].strip()
+    if CLAVE.exists():
+        tipo, clave = CLAVE.read_text().split()
+        cliente.get_host_keys().add(
+            servidor, tipo, paramiko.Ed25519Key(data=base64.b64decode(clave))
+        )
         cliente.set_missing_host_key_policy(paramiko.RejectPolicy())
     elif modo == "simular":
         cliente.set_missing_host_key_policy(MostrarClave())
     else:
-        salir(f"Para publicar hace falta la clave del servidor en {KNOWN_HOSTS}")
+        salir(f"Para publicar hace falta la clave del servidor en {CLAVE}")
 
     try:
         cliente.connect(
-            os.environ["SFTP_SERVIDOR"].strip(),
+            servidor,
             username=os.environ["SFTP_USUARIO"].strip(),
             password=os.environ["SFTP_PASSWORD"],
             timeout=30,
