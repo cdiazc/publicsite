@@ -45,3 +45,12 @@
     font-size: 0.8em; 
     font-style: oblique;
 }
+
+/* The block is centered as a whole; its lines must stay left-aligned.
+   The font shrinks on narrow screens so the 107 columns always fit. */
+.banner {
+    display: inline-block;
+    text-align: left;
+    font-size: 13px;
+    font-size: min(13px, 1.4vw);
+}
