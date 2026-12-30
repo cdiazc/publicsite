@@ -1,0 +1,40 @@
+# Sube la carpeta www/ al hosting por SFTP cada vez que cambia en main.
+# Necesita tres secretos en el repositorio (Settings > Secrets and variables > Actions):
+#   SFTP_SERVIDOR, SFTP_USUARIO y SFTP_PASSWORD
+name: Publicar la web
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "www/**"
+      - ".github/workflows/publicar.yml"
+      - ".github/scripts/publicar.py"
+      - ".github/known_hosts"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publicar
+
+jobs:
+  publicar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Instalar el cliente SFTP
+        run: sudo apt-get update -q && sudo apt-get install -yq python3-paramiko
+      - name: Comparar con el servidor y subir los cambios
+        run: /usr/bin/python3 -W ignore .github/scripts/publicar.py
+        env:
+          MODO: simular # "simular" no escribe nada en el servidor; "publicar" sube los cambios
+          CARPETA_REMOTA: www
+          SFTP_SERVIDOR: ${{ secrets.SFTP_SERVIDOR }}
+          SFTP_USUARIO: ${{ secrets.SFTP_USUARIO }}
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
